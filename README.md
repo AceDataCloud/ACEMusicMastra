@@ -20,3 +20,12 @@ The server also offers song generation, lyrics, reference import, covers and mas
 ## Distribution
 
 Publishing a reviewed GitHub release with a matching `vX.Y.Z` tag builds and attaches the installable npm tarball after the offline tests pass. The package can also be built from the checkout.
+
+## Independent Mastra author candidates
+
+Veo, Google Search, Seedream and Wan have separate package names, tool catalogs and product artwork. Run `npm run pack:candidates` after `npm ci` to build four installable tarballs under `artifacts/candidates/`. To write them elsewhere, use `npm run pack:candidates -- /path/to/output`.
+
+- [Veo](candidates/veo/README.md)
+- [Google Search](candidates/serp/README.md)
+- [Seedream](candidates/seedream/README.md)
+- [Wan](candidates/wan/README.md)

@@ -1,0 +1,48 @@
+{
+  "name": "@acedatacloud/mastra-wan",
+  "version": "0.1.0",
+  "description": "Wan ToolProvider for Mastra agents and Studio, by Ace Data Cloud.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ace Data Cloud Dev <dev@acedata.cloud>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/ACEMusicMastra.git",
+    "directory": "candidates/wan"
+  },
+  "keywords": [
+    "mastra",
+    "wan",
+    "video",
+    "tool-provider",
+    "mcp",
+    "acedatacloud"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "main": "./dist/candidates/wan/index.js",
+  "types": "./dist/candidates/wan/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/candidates/wan/index.d.ts",
+      "import": "./dist/candidates/wan/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@mastra/core": ">=1.75.0 <2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

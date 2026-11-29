@@ -40,10 +40,12 @@
   ],
   "scripts": {
     "build": "tsc",
+    "build:candidates": "tsc --project tsconfig.candidates.json",
     "test": "MASTRA_AUTO_REFRESH_PROVIDERS=false node --test test/*.test.mjs",
     "typecheck:example": "tsc --noEmit --module NodeNext --moduleResolution NodeNext --target ES2022 --strict --skipLibCheck examples/mastra.ts",
-    "check": "npm run build && npm run typecheck:example && npm test",
+    "check": "npm run build && npm run build:candidates && npm run typecheck:example && npm test",
     "pack:check": "npm pack --dry-run",
+    "pack:candidates": "npm run build:candidates && node scripts/pack-candidates.mjs",
     "prepack": "npm run build"
   },
   "peerDependencies": {
