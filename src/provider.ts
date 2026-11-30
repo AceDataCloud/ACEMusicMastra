@@ -24,6 +24,7 @@ interface Service {
   description: string;
   endpoint: string;
   packageName: string;
+  tools?: readonly string[];
 }
 
 const object = (value: unknown): Record<string, unknown> | undefined =>
@@ -97,7 +98,11 @@ export class ServiceToolProvider implements ToolProvider {
     this.#service = service;
     this.info = Object.freeze({ id: service.slug, name: service.name, description: service.description });
     this.displayName = service.name;
-    this.#allowlist = options.allowedTools ? new Set(options.allowedTools) : undefined;
+    const requestedTools = options.allowedTools;
+    const allowedTools = service.tools && requestedTools
+      ? service.tools.filter(name => requestedTools.includes(name))
+      : service.tools ?? requestedTools;
+    this.#allowlist = allowedTools && new Set(allowedTools);
     this.#client = new Client({ name: service.packageName, version: '0.1.0' }, { capabilities: {} });
     this.#transport = options.transport ?? new StreamableHTTPClientTransport(new URL(service.endpoint), {
       requestInit: { headers: { Authorization: `Bearer ${options.apiKey!.trim()}` } },

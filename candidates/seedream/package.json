@@ -1,0 +1,48 @@
+{
+  "name": "@acedatacloud/mastra-seedream",
+  "version": "0.1.0",
+  "description": "Seedream ToolProvider for Mastra agents and Studio, by Ace Data Cloud.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ace Data Cloud Dev <dev@acedata.cloud>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/ACEMusicMastra.git",
+    "directory": "candidates/seedream"
+  },
+  "keywords": [
+    "mastra",
+    "seedream",
+    "image",
+    "tool-provider",
+    "mcp",
+    "acedatacloud"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "main": "./dist/candidates/seedream/index.js",
+  "types": "./dist/candidates/seedream/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/candidates/seedream/index.d.ts",
+      "import": "./dist/candidates/seedream/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@mastra/core": ">=1.75.0 <2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
