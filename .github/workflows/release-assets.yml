@@ -23,4 +23,7 @@ jobs:
           test "v$(node -p 'require("./package.json").version')" = "$RELEASE_TAG"
           mkdir -p artifacts
           npm pack --pack-destination artifacts
-      - run: gh release upload "$RELEASE_TAG" artifacts/*.tgz
+          npm run pack:candidates
+          cp dist-candidates/*.tgz artifacts/
+          (cd artifacts && sha256sum ./*.tgz > SHA256SUMS)
+      - run: gh release upload "$RELEASE_TAG" artifacts/*.tgz artifacts/SHA256SUMS
