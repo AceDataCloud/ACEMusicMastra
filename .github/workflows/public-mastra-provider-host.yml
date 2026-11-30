@@ -1,0 +1,47 @@
+name: Validate published Mastra provider packages
+on:
+  push:
+    branches: [ci/public-mastra-provider-host-20261201]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MASTRA_AUTO_REFRESH_PROVIDERS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Download and check all five public packages
+        run: |
+          set -euo pipefail
+          release='https://github.com/AceDataCloud/ACEMusicMastra/releases/download/v0.1.0'
+          host="$RUNNER_TEMP/mastra-host"
+          mkdir -p "$host/test"
+          cd "$host"
+          for service in acemusic veo serp seedream wan; do
+            archive="acedatacloud-mastra-$service-0.1.0.tgz"
+            curl --fail --silent --show-error --location --retry 3 -o "$archive" "$release/$archive"
+          done
+          curl --fail --silent --show-error --location --retry 3 -o SHA256SUMS "$release/SHA256SUMS"
+          sha256sum --check SHA256SUMS
+          npm init -y
+          npm install --ignore-scripts --no-audit --no-fund @mastra/core@1.86.0 @mastra/editor@0.17.3 @modelcontextprotocol/sdk@1.32.1 zod@4.3.6 ./*.tgz
+      - name: Run existing provider contracts against installed packages
+        run: |
+          set -euo pipefail
+          host="$RUNNER_TEMP/mastra-host"
+          sed "s#../dist/index.js#@acedatacloud/mastra-acemusic#" test/provider.test.mjs > "$host/test/provider.test.mjs"
+          sed -E "s#../dist-candidates/candidates/([a-z]+)/index.js#@acedatacloud/mastra-\1#g" test/candidates.test.mjs > "$host/test/candidates.test.mjs"
+          cd "$host"
+          node --test test/*.test.mjs | tee host-test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-public-mastra-receipt
+          path: |
+            ${{ runner.temp }}/mastra-host/SHA256SUMS
+            ${{ runner.temp }}/mastra-host/host-test.log
