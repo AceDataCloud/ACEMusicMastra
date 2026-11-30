@@ -19,7 +19,7 @@ The server also offers song generation, lyrics, reference import, covers and mas
 
 ## Distribution
 
-Publishing a reviewed GitHub release with a matching `vX.Y.Z` tag builds and attaches the installable npm tarball after the offline tests pass. The package can also be built from the checkout.
+Publishing a reviewed GitHub release with a matching `vX.Y.Z` tag builds and attaches a separate npm tarball for each provider after the offline tests pass. Download only the provider you need, check its SHA-256 against `SHA256SUMS`, and install the file with `npm install ./filename.tgz`. Packages can also be built from the checkout.
 
 ## Independent Mastra author candidates
 
